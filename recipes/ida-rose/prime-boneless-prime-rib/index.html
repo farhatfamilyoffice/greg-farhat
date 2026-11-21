@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="/favicon.svg" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prime Boneless Prime Rib — The Ida Rose Farhat Collection</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .recipe-page { max-width: 960px; margin: 0 auto; padding: 3rem 2rem 5rem; }
+    .recipe-header { margin-bottom: 2.5rem; border-bottom: 3px solid var(--terra); padding-bottom: 1.5rem; }
+    .recipe-header h1 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 700; line-height: 1.15; color: var(--brown); margin-bottom: .5rem; }
+    .recipe-header .tagline { font-style: italic; color: var(--mid); font-size: 1.05rem; margin-bottom: 1.2rem; }
+    .meta-bar { display: flex; gap: 2rem; flex-wrap: wrap; }
+    .meta-bar dl { display: flex; flex-direction: column; }
+    .meta-bar dt { font-size: .65rem; letter-spacing: .1em; text-transform: uppercase; color: var(--terra); font-weight: 700; }
+    .meta-bar dd { font-size: 1rem; font-weight: 700; color: var(--brown); }
+    .recipe-body { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; }
+    @media (max-width: 680px) { .recipe-body { grid-template-columns: 1fr; } }
+    .ingredients-col h2, .directions-col h2 { font-size: 1.1rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--mid); border-bottom: 2px solid var(--tan); padding-bottom: .5rem; margin-bottom: 1.2rem; }
+    .ingredients-col ul { list-style: none; padding: 0; }
+    .ingredients-col ul li { padding: .35rem 0; border-bottom: 1px solid var(--tan); font-size: .95rem; }
+    .ingredients-col ul li:last-child { border-bottom: none; }
+    .ingredients-col h3 { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--terra); margin: 1.2rem 0 .5rem; }
+    .tip-box { background: var(--tan); border-left: 3px solid var(--gold); padding: .75rem 1rem; margin-top: 1rem; font-size: .88rem; color: var(--mid); border-radius: 0 6px 6px 0; }
+    .print-btn { display: inline-flex; align-items: center; gap: .5rem; background: var(--brown); color: var(--cream); border: none; border-radius: 6px; padding: .55rem 1.2rem; font-size: .82rem; letter-spacing: .05em; text-transform: uppercase; cursor: pointer; transition: background .2s; }
+    .print-btn:hover { background: var(--terra); }
+    @media print {
+      nav, .print-btn { display: none !important; }
+      body { background: #fff; font-size: 12pt; color: #000; }
+      .recipe-page { padding: 0; max-width: 100%; }
+      .recipe-body { grid-template-columns: 1fr 2fr; gap: 2rem; }
+      .recipe-header { border-bottom: 2pt solid #000; }
+      .recipe-header h1, .meta-bar dd { color: #000; }
+      .tip-box { border-left: 2pt solid #aaa; background: #f5f5f5; }
+      a { text-decoration: none; color: inherit; }
+    }
+  </style>
+<script src="/auth.js"></script></head>
+<body>
+
+<nav>
+  <a href="/recipes/ida-rose/" class="back-link" style="color:#c8b8a0;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;white-space:nowrap;margin-right:.5rem;">← Collection</a>
+  <a href="#top" class="brand">The Ida Rose Farhat Collection</a>
+</nav>
+
+<div class="recipe-page" id="top">
+
+  <div class="recipe-header">
+    <h1>Prime Boneless Black Angus Prime Rib</h1>
+    <p class="tagline">Matt's plastic-wrap crust technique — holiday centerpiece from Ida and Matt</p>
+    <div class="meta-bar">
+      <dl><dt>Section</dt><dd>Meats</dd></dl>
+      <dl><dt>Weight</dt><dd>10 lb roast</dd></dl>
+      <dl><dt>Oven</dt><dd>350° · 12–15 min/lb</dd></dl>
+      <dl><dt>Target Temp</dt><dd>125°F internal</dd></dl>
+    </div>
+    <div style="margin-top:1.2rem;">
+      <button class="print-btn" onclick="window.print()">&#x2399; Print Recipe</button>
+    </div>
+  </div>
+
+  <div class="recipe-body">
+    <div class="ingredients-col">
+      <h2>Ingredients</h2>
+
+      <h3>The Roast</h3>
+      <ul>
+        <li>10 lb prime boneless Black Angus prime rib <em>(Costco — Prime grade, only ~$1 more than Choice)</em></li>
+        <li>Mazola oil — to coat entire roast</li>
+      </ul>
+
+      <h3>Spice Crust <em>(in order)</em></h3>
+      <ul>
+        <li>McCormick Coarse Ground Black Pepper</li>
+        <li>Diamond Kosher Salt</li>
+        <li>Alden Millhouse Premium California Granulated Garlic Granules</li>
+        <li>Alden Millhouse Garlic Lovers Delight</li>
+        <li>McCormick Onion Salt</li>
+        <li>Lawry's Seasoned Salt</li>
+        <li>Alden Millhouse Italian Herb Seasoning <strong>(goes on last)</strong></li>
+      </ul>
+
+      <h3>Pan Base</h3>
+      <ul>
+        <li>Foil (to line pan)</li>
+        <li>1 onion, halved</li>
+        <li>2–3 stalks celery</li>
+        <li>2–3 carrots</li>
+        <li>A little water (bottom of pan)</li>
+      </ul>
+
+      <div class="tip-box" style="margin-top:1.2rem;">
+        <strong>Ida's note:</strong> Prime at Costco is only about $1 more per pound than Choice — worth it. A 10 lb roast yields several generous servings plus 8 thick steaks.
+      </div>
+    </div>
+
+    <div class="directions-col">
+      <h2>Directions</h2>
+      <ol>
+        <li>Coat the entire roast on all sides with Mazola oil.</li>
+        <li>Apply spices in order: black pepper, kosher salt, granulated garlic, garlic lovers delight, onion salt, Lawry's. <strong>Italian Herb Seasoning goes on last.</strong> The order of the first six doesn't matter much — but Italian Herb is always last.</li>
+        <li><strong>Matt's plastic wrap technique:</strong> Wrap the seasoned roast very tightly in many layers of plastic wrap with absolutely no air around the meat. This is key to the crispy crust.</li>
+        <li>Refrigerate the wrapped roast for 2–4 days (Ida and Matt seasoned Thursday, roasted Sunday).</li>
+        <li>When ready to roast: preheat oven to 350°. Line roasting pan with foil. Place onion, celery, and carrots in the bottom of the pan to elevate the roast.</li>
+        <li>Add a little water to the bottom of the pan. Set seasoned beef on top of the vegetables.</li>
+        <li>Roast at 350° for 12–15 minutes per pound. Target <strong>125°F internal temp</strong> for medium-rare. Note: if the roast has a narrower side, that portion will reach medium before the rest — this is normal.</li>
+        <li>Rest before slicing and serving.</li>
+      </ol>
+
+      <div class="tip-box" style="margin-top:1.5rem;">
+        <strong>Matt's secret:</strong> The tight plastic wrap — many layers, no air — is what creates the crispy outside crust. Don't skip it.
+      </div>
+
+      <div class="tip-box" style="margin-top:1rem;">
+        <strong>Fat trimming note:</strong> A 10 lb prime rib may have 1–1.5 lbs of exterior fat to trim before seasoning.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer style="background:var(--brown);color:#c8b8a0;padding:1.5rem 2rem;font-size:.78rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+  <span>The Ida Rose Farhat Collection</span>
+  <a href="/recipes/ida-rose/" style="color:var(--tan);text-decoration:none;letter-spacing:.06em;text-transform:uppercase;font-size:.72rem;">← Back to Collection</a>
+</footer>
+
+</body>
+</html>
