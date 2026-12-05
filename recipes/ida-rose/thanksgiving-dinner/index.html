@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="/favicon.svg" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thanksgiving Dinner — The Ida Rose Farhat Collection</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .tl-page { max-width: 860px; margin: 0 auto; padding: 3rem 2rem 5rem; }
+    .tl-header { margin-bottom: 2.5rem; border-bottom: 3px solid var(--terra); padding-bottom: 1.5rem; }
+    .tl-eyebrow { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--terra); margin-bottom: .4rem; }
+    .tl-header h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; color: var(--brown); }
+    .tl-date { font-size: 1.1rem; font-weight: 600; color: var(--mid); margin-top: .4rem; }
+    .tl-draft { display: inline-block; margin-left: .5rem; background: var(--gold); color: var(--brown); font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: .15rem .5rem; border-radius: 4px; vertical-align: middle; }
+    .tagline { font-style: italic; color: var(--mid); margin-top: .6rem; }
+    .timeline { list-style: none; padding: 0; margin: 0; position: relative; }
+    .timeline::before { content: ''; position: absolute; left: 7.1rem; top: .6rem; bottom: 3.2rem; width: 2px; background: var(--tan); }
+    .tl-row { display: grid; grid-template-columns: 6rem 1fr; gap: 2.2rem; padding: .55rem 0 1.1rem; position: relative; }
+    .tl-row::before { content: ''; position: absolute; left: calc(7.1rem - 6px); top: 1rem; width: 14px; height: 14px; border-radius: 50%; background: var(--terra); }
+    .tl-row.milestone::before { background: var(--cream); border: 3px solid var(--gold); box-sizing: border-box; }
+    .tl-time { text-align: right; font-weight: 700; color: var(--terra); font-size: .95rem; padding-top: .35rem; white-space: nowrap; }
+    .tl-items { list-style: none; padding: 0; margin: 0; }
+    .tl-items li { padding: .3rem 0; font-size: 1.05rem; line-height: 1.5; color: var(--brown); }
+    .tl-items li.tl-note { font-size: .9rem; font-style: italic; color: var(--mid); padding-top: 0; padding-left: 1rem; }
+    .milestone .tl-items li { font-size: 1.3rem; font-weight: 800; color: var(--mid); }
+    .tip-box { background: var(--tan); border-left: 3px solid var(--gold); padding: .75rem 1rem; margin-top: 2rem; font-size: .92rem; color: var(--mid); border-radius: 0 6px 6px 0; }
+    .print-btn { display: inline-flex; align-items: center; gap: .5rem; background: var(--brown); color: var(--cream); border: none; border-radius: 6px; padding: .55rem 1.2rem; font-size: .82rem; letter-spacing: .05em; text-transform: uppercase; cursor: pointer; margin-top: 1.2rem; }
+    .print-btn:hover { background: var(--terra); }
+    @media (max-width: 560px) {
+      .tl-page { padding: 2rem 1.1rem 4rem; }
+      .timeline::before { left: 5.1rem; }
+      .tl-row { grid-template-columns: 4rem 1fr; gap: 1.8rem; }
+      .tl-row::before { left: calc(5.1rem - 6px); }
+      .tl-time { font-size: .85rem; }
+    }
+    @media print {
+      nav, .print-btn, footer { display: none !important; }
+      body { background: #fff; color: #000; }
+      .tl-page { padding: 0; }
+    }
+  </style>
+<script src="/auth.js"></script></head>
+<body>
+
+<nav>
+  <a href="/recipes/ida-rose/" class="back-link" style="color:#c8b8a0;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;white-space:nowrap;margin-right:.5rem;">← Collection</a>
+  <a href="#top" class="brand">The Ida Rose Farhat Collection</a>
+</nav>
+
+<div class="tl-page" id="top">
+  <div class="tl-header">
+    <p class="tl-eyebrow">The Farhat Family · Holiday Checklists</p>
+    <h1>Thanksgiving Dinner</h1>
+    <p class="tl-date">Thursday, November 25, 2027 <span class="tl-draft">Draft</span></p>
+    <p class="tagline">The Farhat family&#x27;s Thanksgiving Day cooking schedule</p>
+    <button class="print-btn" onclick="window.print()">&#x2399; Print Schedule</button>
+  </div>
+
+  <ol class="timeline">
+      <li class="tl-row"><span class="tl-time">8:00 am</span><ul class="tl-items"><li>Pull out turkey from refrigerator</li></ul></li>
+      <li class="tl-row"><span class="tl-time">9:00 am</span><ul class="tl-items"><li>Boil yams in skins (3 lbs) 40 min</li></ul></li>
+      <li class="tl-row"><span class="tl-time">1:00 pm</span><ul class="tl-items"><li>Peel potatoes — 5 lbs, 45 minutes</li></ul></li>
+      <li class="tl-row"><span class="tl-time">1:30 pm</span><ul class="tl-items"><li>Assemble dressing</li><li class="tl-note">Use full milk amount — 2026 dressing was short on milk</li><li>Season turkey</li></ul></li>
+      <li class="tl-row"><span class="tl-time">TBD</span><ul class="tl-items"><li>Turkey cooking method — discuss with Merts</li><li class="tl-note">2026 “Oven roast turkey in bags” was crossed out; method to be confirmed</li></ul></li>
+      <li class="tl-row"><span class="tl-time">2:00 pm</span><ul class="tl-items"><li>Assemble green bean casserole</li><li class="tl-note">Bake 30 min at 350°</li></ul></li>
+      <li class="tl-row"><span class="tl-time">3:00 pm</span><ul class="tl-items"><li>Appetizers out</li><li class="tl-note">Cheeseball, crackers, veggies and dip</li></ul></li>
+      <li class="tl-row"><span class="tl-time">3:30 pm</span><ul class="tl-items"><li>Oven bake dressing</li><li class="tl-note">2 hours for ___ lbs in ___ pan</li></ul></li>
+      <li class="tl-row"><span class="tl-time">4:00 pm</span><ul class="tl-items"><li>Boil Russet 5 lb for 40 min</li></ul></li>
+      <li class="tl-row"><span class="tl-time">4:20 pm</span><ul class="tl-items"><li>Warm gravy on top of stove — add cornstarch/water</li></ul></li>
+      <li class="tl-row"><span class="tl-time">4:30 pm</span><ul class="tl-items"><li>Oven bake yams — 3 lbs, 375° for 35 minutes</li><li>Green bean casserole in oven — finish by adding French onion on top and warm through</li></ul></li>
+      <li class="tl-row"><span class="tl-time">4:45 pm</span><ul class="tl-items"><li>Mash potatoes — cover with foil, into oven</li><li>Pull turkey from roaster, tent with foil to rest</li><li>Warm or bake biscuits</li><li class="tl-note">Grands — 8 per can</li></ul></li>
+      <li class="tl-row milestone"><span class="tl-time">5:15 pm</span><ul class="tl-items"><li>Sit down to dinner</li></ul></li>
+      <li class="tl-row milestone"><span class="tl-time">6:15 pm</span><ul class="tl-items"><li>Serve dessert</li></ul></li>
+  </ol>
+</div>
+
+<footer style="background:var(--brown);color:#c8b8a0;padding:1.5rem 2rem;font-size:.78rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+  <span>The Ida Rose Farhat Collection</span>
+  <a href="/recipes/ida-rose/" style="color:var(--tan);text-decoration:none;letter-spacing:.06em;text-transform:uppercase;font-size:.72rem;">← Back to Collection</a>
+</footer>
+
+</body>
+</html>
