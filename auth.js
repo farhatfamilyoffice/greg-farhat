@@ -2,7 +2,7 @@
   var KEY = 'farhat_auth_v1';
   if (sessionStorage.getItem(KEY) === 'ok') return;
 
-  var HASH = '7da410baf495f341150a9f8ab21d1de7644a06d6bda7a2750b7994831093ed17';
+  var HASH = '26c7b7100f6d6ae8a112b7c0eed4b12f5fae9066f18130b48d9f547d895225fd';
 
   document.documentElement.style.overflow = 'hidden';
 
