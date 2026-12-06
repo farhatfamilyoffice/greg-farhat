@@ -101,7 +101,7 @@ form[data-kind=recipe] .t-only,form[data-kind=timeline] .r-only{display:none!imp
   <p class="brand">The Ida Rose Farhat Collection</p>
   <h1>Welcome back, <span>Ms. Ida Farhat</span></h1>
   <div class="div"></div>
-  <p>Add a new family recipe, or make changes to one that's already in the cookbook.</p>
+  <p>Add a recipe or holiday schedule, or change one that's already here. Nothing is required — you can simply snap a photo of a handwritten recipe card and leave the rest blank. We'll type it up for you.</p>
 </header>
 
 <main class="wrap">
@@ -120,7 +120,7 @@ form[data-kind=recipe] .t-only,form[data-kind=timeline] .r-only{display:none!imp
 
       <div class="pick" id="pick" hidden>
         <div class="field">
-          <label for="f-target">What to modify <span class="req">*</span></label>
+          <label for="f-target">What to modify </label>
           <select id="f-target"><option value="">Loading the cookbook…</option></select>
         </div>
         <p>The current version fills in below. Change whatever needs fixing, then submit.</p>
@@ -130,12 +130,12 @@ form[data-kind=recipe] .t-only,form[data-kind=timeline] .r-only{display:none!imp
       <div class="sec">
         <p class="sec-hd">The basics</p>
         <div class="field">
-          <label for="f-name"><span id="name-lbl">Recipe name</span> <span class="req">*</span></label>
+          <label for="f-name"><span id="name-lbl">Recipe name</span> </label>
           <input type="text" id="f-name" name="name" placeholder="e.g., Hashwa, Stuffed Grape Leaves" maxlength="120">
         </div>
         <div class="row2 t-only">
           <div class="field">
-            <label for="f-date">Date <span class="req">*</span></label>
+            <label for="f-date">Date </label>
             <input type="text" id="f-date" name="event_date" placeholder="e.g., Thursday, November 25, 2027" maxlength="80">
           </div>
           <div class="field">
@@ -145,7 +145,7 @@ form[data-kind=recipe] .t-only,form[data-kind=timeline] .r-only{display:none!imp
         </div>
         <div class="row2 r-only">
           <div class="field">
-            <label for="f-cat">Chapter <span class="req">*</span></label>
+            <label for="f-cat">Chapter </label>
             <select id="f-cat" name="category"><option value="">Choose a chapter…</option></select>
           </div>
           <div class="field">
@@ -160,14 +160,14 @@ form[data-kind=recipe] .t-only,form[data-kind=timeline] .r-only{display:none!imp
       </div>
 
       <div class="sec t-only">
-        <p class="sec-hd">Schedule <span class="req">*</span></p>
+        <p class="sec-hd">Schedule </p>
         <p style="font-size:.9rem;color:var(--muted);margin:-.4rem 0 1rem">One box per time. Put each task on its own line. To add a small note under a task, put it in parentheses on the next line, like <em>(Grands — 8 per can)</em>.</p>
         <div id="tl-rows"></div>
         <button type="button" class="addrow" id="add-row">+ Add a time</button>
       </div>
 
       <div class="sec r-only">
-        <p class="sec-hd">Ingredients <span class="req">*</span></p>
+        <p class="sec-hd">Ingredients </p>
         <div class="field">
           <label for="f-ing"><span class="hint" style="margin-left:0">One ingredient per line</span></label>
           <textarea id="f-ing" name="ingredients" rows="10" placeholder="1 lb ground beef&#10;1 cup long-grain rice&#10;1 head of cabbage, leaves separated"></textarea>
@@ -175,7 +175,7 @@ form[data-kind=recipe] .t-only,form[data-kind=timeline] .r-only{display:none!imp
       </div>
 
       <div class="sec r-only">
-        <p class="sec-hd">Directions <span class="req">*</span></p>
+        <p class="sec-hd">Directions </p>
         <div class="field">
           <label for="f-dir"><span class="hint" style="margin-left:0">One step per line — they'll be numbered automatically</span></label>
           <textarea id="f-dir" name="directions" rows="12" placeholder="Wash and core the cabbage.&#10;Blanch leaves in boiling salted water for 3–4 minutes.&#10;Mix ground beef with rice, spices, and tomato paste."></textarea>
@@ -200,6 +200,7 @@ form[data-kind=recipe] .t-only,form[data-kind=timeline] .r-only{display:none!imp
 
       <div class="sec r-only">
         <p class="sec-hd">Photos <span class="opt">optional, up to 3</span></p>
+        <p style="font-size:.92rem;color:var(--muted);margin:-.3rem 0 .9rem">Uploading a photo of a handwritten card? You can leave everything above blank — we'll read it and type it up.</p>
         <div class="drop" id="dz">
           <input type="file" id="photo-input" accept="image/*" multiple aria-label="Add photos">
           <p>Tap to choose photos, or drag them here<br><strong>JPEG or PNG · up to 3</strong></p>
@@ -212,15 +213,15 @@ form[data-kind=recipe] .t-only,form[data-kind=timeline] .r-only{display:none!imp
         <p class="sec-hd">About you</p>
         <div class="row2">
           <div class="field">
-            <label for="f-sn">Your name <span class="req">*</span></label>
+            <label for="f-sn">Your name </label>
             <input type="text" id="f-sn" name="submitter_name" value="Ms. Ida Farhat" maxlength="80">
           </div>
           <div class="field">
-            <label for="f-se">Your email <span class="req">*</span></label>
+            <label for="f-se">Your email </label>
             <input type="email" id="f-se" name="submitter_email" placeholder="you@example.com">
           </div>
         </div>
-        <p style="font-size:.88rem;color:var(--muted)">We'll email you a preview link to approve.</p>
+        <p style="font-size:.88rem;color:var(--muted)">Optional. If you add your email, we'll send you a preview link to approve before it goes live.</p>
       </div>
 
       <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -430,10 +431,14 @@ form[data-kind=recipe] .t-only,form[data-kind=timeline] .r-only{display:none!imp
     if (mode === 'modify' && !current) return fail('Please choose what you want to modify.');
     const isTl = kind === 'timeline';
     const rows = isTl ? readRows() : [];
-    const req = isTl ? ['name','event_date','submitter_name','submitter_email'] : ['name','category','ingredients','directions','submitter_name','submitter_email'];
-    if (req.some(k => !d[k]?.trim())) return fail('Please fill in all required fields (marked *).');
-    if (isTl && (!rows.length || rows.some(r => !r.time || !r.items.length))) return fail('Each time in the schedule needs a time and at least one task.');
-    if (!/^[^\s@,]+@[^\s@,]+\.[^\s@,]+$/.test(d.submitter_email.trim())) return fail('Please check your email address.');
+    const skip = ['website','submitter_name','submitter_email','draft','change_note'];
+    const anyText = Object.keys(d).some(k => !skip.includes(k) && (d[k] || '').trim());
+    if (isTl) {
+      if (!rows.length && !(d.name || '').trim()) return fail('Add a name, or at least one time, before submitting.');
+    } else if (!photos.length && !anyText) {
+      return fail('Add a photo, or a few details, before submitting.');
+    }
+    if ((d.submitter_email || '').trim() && !/^[^\s@,]+@[^\s@,]+\.[^\s@,]+$/.test(d.submitter_email.trim())) return fail('Please check your email address.');
 
     subBtn.disabled = true; subBtn.innerHTML = '<span class="spin"></span>Submitting…';
     const s = mode === 'modify' ? current : null;
@@ -460,11 +465,13 @@ form[data-kind=recipe] .t-only,form[data-kind=timeline] .r-only{display:none!imp
           (isTl ? `DATE: ${payload.event_date}${payload.draft ? ' (draft)' : ''}\n\n` + rows.map(r => `${r.time}${r.milestone ? ' ★' : ''}\n  ` + r.items.join('\n  ')).join('\n\n') + '\n'
                 : `CHAPTER: ${payload.category}\nSERVES: ${payload.yield_amt || '—'}\n\n--- INGREDIENTS ---\n${payload.ingredients}\n\n--- DIRECTIONS ---\n${payload.directions}\n`) +
           (payload.notes ? `\n--- NOTES ---\n${payload.notes}\n` : '');
-        location.href = `mailto:farhatfamilyoffice@gmail.com?subject=${encodeURIComponent('Recipe Submission: ' + payload.recipe_name)}&body=${encodeURIComponent(body)}`;
+        location.href = `mailto:farhatfamilyoffice@gmail.com?subject=${encodeURIComponent('Recipe Submission: ' + (payload.recipe_name || '(see photo)'))}&body=${encodeURIComponent(body)}`;
       }
       $('form-view').hidden = true; $('success-view').hidden = false; window.scrollTo(0, 0);
       $('success-msg').textContent = ENDPOINT.startsWith('https://')
-        ? `"${payload.recipe_name}" has been received${s ? ' with your changes' : ''}. Within the hour we'll email a preview link to ${payload.submitter_email} for you to approve.`
+        ? (payload.submitter_email
+            ? `"${payload.recipe_name || 'Your recipe'}" has been received${s ? ' with your changes' : ''}. Within the hour we'll email a preview link to ${payload.submitter_email} for you to approve.`
+            : `Thank you! It's been received. We'll read it, type it up, and add it to the cookbook.`)
         : `Your email app should open with everything filled in — just press Send. If it doesn't, please email it to farhatfamilyoffice@gmail.com.`;
     } catch (err) {
       fail('Something went wrong sending this. Please try again in a minute, or email it to farhatfamilyoffice@gmail.com.');
