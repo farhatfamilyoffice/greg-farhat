@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg">
+<title>Holiday Evenings Poll</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, festive, still quick to fill in
+   IDEA: a holiday card with a sign-up sheet tucked inside
+   PICTURE: evergreen band with hanging ornaments over the date tiles; a lit menorah for Travis
+   COLOUR and TYPE: evergreen, cranberry, candle gold on snow white; DM Serif Display + Schibsted Grotesk
+   LAYOUT: festive band, then one calm column: form, Travis's note, tally */
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ee,#0c1a14);--panel:light-dark(#fff,#13261d);--ink:light-dark(#13201a,#eef0ea);--mute:light-dark(#55615a,#a6b3aa);--line:light-dark(#dcd8cf,#24392e);--pine:#0f3d2b;--acc:#b3192f;--acc2:light-dark(#fbe6e8,#3b1419);--gold:#e8b04a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--pine);color:#f4efe2;position:relative;overflow:hidden}
+.top svg.orn{display:block;width:100%;height:96px}
+.top .in{max-width:860px;margin:0 auto;padding:8px max(5vw,16px) clamp(28px,5vw,48px)}
+h1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(34px,6.5vw,52px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+.sub{margin:0;font-size:17px;color:#d5dccf;max-width:60ch}
+.xmas{margin:22px 0 0;padding:16px 18px;border-left:4px solid var(--gold);background:rgba(255,255,255,.06);border-radius:0 10px 10px 0;max-width:64ch}
+.xmas p{margin:0 0 8px;color:#f4efe2}.xmas p:last-child{margin:0}
+.xmas .v{font-family:"DM Serif Display",Georgia,serif;font-size:19px;line-height:1.35;color:#fff}.xmas .r{font-size:14px;color:#c9d3c4}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(20px,3vw,36px) max(5vw,16px) 48px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);margin-bottom:24px}
+h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:26px;line-height:1.1;margin:0 0 14px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:4px}
+input[type=text],input[type=email]{width:100%;font:inherit;font-size:16px;padding:11px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input:focus-visible,button:focus-visible,.day:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin:18px 0 6px}
+.day{position:relative;display:block;border:2px solid var(--line);border-radius:10px;padding:12px 10px;text-align:center;cursor:pointer;background:var(--bg);transition:background .15s,border-color .15s;user-select:none}
+.day input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.day .dw{font-size:13px;color:var(--mute)}.day .dn{font-family:"DM Serif Display",Georgia,serif;font-size:36px;line-height:1.1}.day .dm{font-size:13px}
+.day.on{border-color:var(--acc);background:var(--acc2)}.day.on .dn{color:var(--acc)}
+.time{font-size:14px;color:var(--mute);margin:0 0 18px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 22px;border-radius:8px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+button[disabled]{opacity:.5;cursor:default}
+.msg{font-size:14px;color:var(--mute)}.msg.err{color:var(--acc)}
+.travis{background:#13213f;color:#eef1fb;border-color:#13213f}
+.travis h2{color:#fff}.travis p{margin:0 0 12px;max-width:62ch;color:#cfd6ee}
+.meno{display:block;width:100%;height:auto;max-height:230px;margin:10px 0 4px}
+.meno text{font:12px "Schibsted Grotesk",system-ui,sans-serif;fill:#b9c3e6}
+.meno .tn{font-weight:700;fill:#fff}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl 1.6s ease-in-out infinite alternate}
+@keyframes fl{from{transform:scale(1,1)}to{transform:scale(.9,1.08)}}
+.travis .cap{font-size:14px;color:#b9c3e6;margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{font-size:13px;font-weight:500;color:var(--mute)}
+thead th b{display:block;font-size:18px;color:var(--ink)}
+td.y{color:var(--acc);font-weight:700}
+tfoot td{font-weight:700;border-bottom:0}
+th.best,td.best{background:var(--acc2)}
+.empty{color:var(--mute);padding:18px 0;margin:0}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:8px 4px}.meno text{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.day{transition:none}.flame{animation:none}}
+</style></head><body>
+<header class="top">
+  <svg class="orn" viewBox="0 0 1000 96" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 6 Q125 22 250 6 T500 6 T750 6 T1000 6" fill="none" stroke="#2f6b4c" stroke-width="10" stroke-linecap="round"/><line x1="40" y1="0" x2="40" y2="23" stroke="#7f9a86" stroke-width="1.5"/><rect x="36" y="20" width="8" height="6" rx="1.5" fill="#c9b27a"/><circle cx="40" cy="34" r="11" fill="#b3192f"/><circle cx="36" cy="30" r="3.2" fill="#fff" opacity=".55"/><line x1="130" y1="0" x2="130" y2="45" stroke="#7f9a86" stroke-width="1.5"/><rect x="126" y="42" width="8" height="6" rx="1.5" fill="#c9b27a"/><circle cx="130" cy="56" r="11" fill="#e8b04a"/><circle cx="126" cy="52" r="3.2" fill="#fff" opacity=".55"/><line x1="220" y1="0" x2="220" y2="29" stroke="#7f9a86" stroke-width="1.5"/><rect x="216" y="26" width="8" height="6" rx="1.5" fill="#c9b27a"/><circle cx="220" cy="40" r="11" fill="#f4efe2"/><circle cx="216" cy="36" r="3.2" fill="#fff" opacity=".55"/><line x1="310" y1="0" x2="310" y2="51" stroke="#7f9a86" stroke-width="1.5"/><rect x="306" y="48" width="8" height="6" rx="1.5" fill="#c9b27a"/><circle cx="310" cy="62" r="11" fill="#b3192f"/><circle cx="306" cy="58" r="3.2" fill="#fff" opacity=".55"/><line x1="400" y1="0" x2="400" y2="19" stroke="#7f9a86" stroke-width="1.5"/><rect x="396" y="16" width="8" height="6" rx="1.5" fill="#c9b27a"/><circle cx="400" cy="30" r="11" fill="#e8b04a"/><circle cx="396" cy="26" r="3.2" fill="#fff" opacity=".55"/><line x1="490" y1="0" x2="490" y2="41" stroke="#7f9a86" stroke-width="1.5"/><rect x="486" y="38" width="8" height="6" rx="1.5" fill="#c9b27a"/><circle cx="490" cy="52" r="11" fill="#b3192f"/><circle cx="486" cy="48" r="3.2" fill="#fff" opacity=".55"/><line x1="580" y1="0" x2="580" y2="27" stroke="#7f9a86" stroke-width="1.5"/><rect x="576" y="24" width="8" height="6" rx="1.5" fill="#c9b27a"/><circle cx="580" cy="38" r="11" fill="#f4efe2"/><circle cx="576" cy="34" r="3.2" fill="#fff" opacity=".55"/><line x1="670" y1="0" x2="670" y2="49" stroke="#7f9a86" stroke-width="1.5"/><rect x="666" y="46" width="8" height="6" rx="1.5" fill="#c9b27a"/><circle cx="670" cy="60" r="11" fill="#e8b04a"/><circle cx="666" cy="56" r="3.2" fill="#fff" opacity=".55"/><line x1="760" y1="0" x2="760" y2="23" stroke="#7f9a86" stroke-width="1.5"/><rect x="756" y="20" width="8" height="6" rx="1.5" fill="#c9b27a"/><circle cx="760" cy="34" r="11" fill="#b3192f"/><circle cx="756" cy="30" r="3.2" fill="#fff" opacity=".55"/><line x1="850" y1="0" x2="850" y2="43" stroke="#7f9a86" stroke-width="1.5"/><rect x="846" y="40" width="8" height="6" rx="1.5" fill="#c9b27a"/><circle cx="850" cy="54" r="11" fill="#f4efe2"/><circle cx="846" cy="50" r="3.2" fill="#fff" opacity=".55"/><line x1="940" y1="0" x2="940" y2="29" stroke="#7f9a86" stroke-width="1.5"/><rect x="936" y="26" width="8" height="6" rx="1.5" fill="#c9b27a"/><circle cx="940" cy="40" r="11" fill="#e8b04a"/><circle cx="936" cy="36" r="3.2" fill="#fff" opacity=".55"/></svg>
+  <div class="in">
+    <h1>Which holiday evenings work for you?</h1>
+    <p class="sub">Every option is 5:30–8:30 pm. Tick each evening you can make. It takes 30 seconds, and you can change your answer later with the same email.</p>
+    <div class="xmas">
+      <p>This Christmas we gather first to celebrate the birth of Christ, and to keep growing together as men and as leaders in our community. Pick the evenings that work and let's make time for good food, honest conversation and each other.</p>
+      <p class="v">"For unto you is born this day in the city of David a Saviour, which is Christ the Lord."</p>
+      <p class="r">Luke 2:11</p>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <form class="panel" id="f" novalidate>
+    <h2>Your availability</h2>
+    <div class="row">
+      <div><label for="fn">First name</label><input id="fn" type="text" autocomplete="given-name" required></div>
+      <div><label for="ln">Last name</label><input id="ln" type="text" autocomplete="family-name" required></div>
+    </div>
+    <div style="margin-top:12px"><label for="em">Email</label><input id="em" type="email" autocomplete="email" required></div>
+    <div class="days" id="days"><label class="day"><input type="checkbox" value="2026-12-15" aria-label="Tue December 15"><div class="dw">Tue</div><div class="dn">15</div><div class="dm">Dec</div></label><label class="day"><input type="checkbox" value="2026-12-16" aria-label="Wed December 16"><div class="dw">Wed</div><div class="dn">16</div><div class="dm">Dec</div></label><label class="day"><input type="checkbox" value="2026-12-17" aria-label="Thu December 17"><div class="dw">Thu</div><div class="dn">17</div><div class="dm">Dec</div></label><label class="day"><input type="checkbox" value="2026-12-21" aria-label="Mon December 21"><div class="dw">Mon</div><div class="dn">21</div><div class="dm">Dec</div></label><label class="day"><input type="checkbox" value="2026-12-22" aria-label="Tue December 22"><div class="dw">Tue</div><div class="dn">22</div><div class="dm">Dec</div></label><label class="day"><input type="checkbox" value="2026-12-23" aria-label="Wed December 23"><div class="dw">Wed</div><div class="dn">23</div><div class="dm">Dec</div></label></div>
+    <p class="time">All evenings 5:30–8:30 pm.</p>
+    <input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+    <div class="actions"><button id="save" type="submit">Save my answer</button><span class="msg" id="msg" role="status"></span></div>
+  </form>
+
+  <section class="panel travis" aria-labelledby="th">
+    <h2 id="th">Happy Hanukkah, Travis! (See? Inc<p>Our Department of Holiday Inclusivity (staff of one, extremely festive) would not let this Christmas poll go out without a menorah. Travis, your eight nights ran from sundown on Friday, December 4 through December 11, and every candle is accounted for below, with the shamash in the middle doing all the heavy lifting. Chag sameach!</p> Chag sameach!</p>
+    <svg class="meno" viewBox="0 0 660 222" role="img" aria-label="Menorah with eight candles, one for each night of Hanukkah, December 4 to 11, and the shamash in the middle"><path d="M50 140 H610 M330 140 V172 M270 176 H390" stroke="#e8b04a" stroke-width="8" stroke-linecap="round" fill="none"/><g class="c" data-n="8"><rect x="61" y="70" width="18" height="70" rx="3" fill="#dfe6ff"/><path class="flame" d="M70 40 C79 54 78 66 70 68 C62 66 61 54 70 40Z" fill="#f2b440"/><text class="tn" x="70" y="196" text-anchor="middle">Night 8</text><text x="70" y="214" text-anchor="middle">Dec 11</text></g><g class="c" data-n="7"><rect x="121" y="70" width="18" height="70" rx="3" fill="#dfe6ff"/><path class="flame" d="M130 40 C139 54 138 66 130 68 C122 66 121 54 130 40Z" fill="#f2b440"/><text class="tn" x="130" y="196" text-anchor="middle">Night 7</text><text x="130" y="214" text-anchor="middle">Dec 10</text></g><g class="c" data-n="6"><rect x="181" y="70" width="18" height="70" rx="3" fill="#dfe6ff"/><path class="flame" d="M190 40 C199 54 198 66 190 68 C182 66 181 54 190 40Z" fill="#f2b440"/><text class="tn" x="190" y="196" text-anchor="middle">Night 6</text><text x="190" y="214" text-anchor="middle">Dec 9</text></g><g class="c" data-n="5"><rect x="241" y="70" width="18" height="70" rx="3" fill="#dfe6ff"/><path class="flame" d="M250 40 C259 54 258 66 250 68 C242 66 241 54 250 40Z" fill="#f2b440"/><text class="tn" x="250" y="196" text-anchor="middle">Night 5</text><text x="250" y="214" text-anchor="middle">Dec 8</text></g><g class="c" data-n="4"><rect x="401" y="70" width="18" height="70" rx="3" fill="#dfe6ff"/><path class="flame" d="M410 40 C419 54 418 66 410 68 C402 66 401 54 410 40Z" fill="#f2b440"/><text class="tn" x="410" y="196" text-anchor="middle">Night 4</text><text x="410" y="214" text-anchor="middle">Dec 7</text></g><g class="c" data-n="3"><rect x="461" y="70" width="18" height="70" rx="3" fill="#dfe6ff"/><path class="flame" d="M470 40 C479 54 478 66 470 68 C462 66 461 54 470 40Z" fill="#f2b440"/><text class="tn" x="470" y="196" text-anchor="middle">Night 3</text><text x="470" y="214" text-anchor="middle">Dec 6</text></g><g class="c" data-n="2"><rect x="521" y="70" width="18" height="70" rx="3" fill="#dfe6ff"/><path class="flame" d="M530 40 C539 54 538 66 530 68 C522 66 521 54 530 40Z" fill="#f2b440"/><text class="tn" x="530" y="196" text-anchor="middle">Night 2</text><text x="530" y="214" text-anchor="middle">Dec 5</text></g><g class="c" data-n="1"><rect x="581" y="70" width="18" height="70" rx="3" fill="#dfe6ff"/><path class="flame" d="M590 40 C599 54 598 66 590 68 C582 66 581 54 590 40Z" fill="#f2b440"/><text class="tn" x="590" y="196" text-anchor="middle">Night 1</text><text x="590" y="214" text-anchor="middle">Dec 4</text></g><rect x="320" y="40" width="20" height="100" rx="3" fill="#dfe6ff"/><path class="flame" d="M330 8 C340 23 339 36 330 38 C321 36 320 23 330 8Z" fill="#f2b440"/><text class="tn" x="330" y="196" text-anchor="middle">Shamash</text><text x="330" y="214" text-anchor="middle">helper</text></svg>
+    <p class="cap" id="mcap">Candles are added right to left: Night 1 (Dec 4) on the far right, Night 8 (Dec 11) on the far left.</p>
+  </section>
+
+  <section class="panel">
+    <h2 id="sumh">Responses</h2>
+    <div class="scroll" id="tbl"><p class="empty">No responses yet — be the first.</p></div>
+    <p class="note">Everyone with the link sees names and picks. Emails go only to the organizer.</p>
+  </section>
+</div>
+<script>
+{
+const ENDPOINT='https://script.google.com/macros/s/AKfycby-TuX6jiVwwhLMPkfz3F-entZu2n26HcjupbgchYnP2gudVLfv-IHbLMPfZQIxs0qt/exec';
+const DAYS=[["2026-12-15","Tue",15],["2026-12-16","Wed",16],["2026-12-17","Thu",17],["2026-12-21","Mon",21],["2026-12-22","Tue",22],["2026-12-23","Wed",23]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const daysEl=$("days"),msg=$("msg"),save=$("save");
+daysEl.addEventListener("change",e=>{const l=e.target.closest(".day");if(l)l.classList.toggle("on",e.target.checked)});
+{const t=new Date(),y=t.getFullYear(),m=t.getMonth(),d=t.getDate();
+ let lit=8,cap="All eight nights are lit. Hope every one of them was bright!";
+ if(y===2026&&m===11&&d<12){lit=d>=4?d-3:0;cap=lit?`Tonight is Night ${lit}: ${lit} candle${lit>1?"s":""} plus the shamash. Candles are added right to left.`:"Night 1 begins at sundown on Friday, December 4.";}
+ for(const c of document.querySelectorAll(".meno .c")){const on=+c.dataset.n<=lit;c.querySelector(".flame").style.display=on?"":"none";c.querySelector("rect").style.opacity=on?"1":".45"}
+ const mc=document.getElementById("mcap");if(mc)mc.textContent=cap;}
+const say=(t,err)=>{msg.textContent=t;msg.className="msg"+(err?" err":"")};
+const live=ENDPOINT.startsWith("https://");
+let rows=[];
+const KEY="sched_dec26";
+try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d){$("fn").value=d.first||"";$("ln").value=d.last||"";$("em").value=d.email||"";for(const cb of daysEl.querySelectorAll("input")){cb.checked=(d.days||[]).includes(cb.value);cb.closest(".day").classList.toggle("on",cb.checked)}save.textContent="Update my answer"}}catch(_){}
+
+function render(){
+  const tbl=$("tbl");
+  $("sumh").textContent=rows.length?`Responses (${rows.length})`:"Responses";
+  if(!rows.length){tbl.innerHTML='<p class="empty">No responses yet — be the first.</p>';return}
+  const has=(r,k)=>Array.isArray(r.days)&&r.days.includes(k);
+  const tot=DAYS.map(([k])=>rows.filter(r=>has(r,k)).length);
+  const max=Math.max(...tot);
+  const best=i=>max>0&&tot[i]===max?" best":"";
+  tbl.innerHTML=`<table><thead><tr><th>Name</th>${DAYS.map(([k,w,n],i)=>`<th class="${best(i)}">${w}<b>${n}</b></th>`).join("")}</tr></thead><tbody>${
+    rows.map(r=>`<tr><td>${esc(r.first)} ${esc(r.last)}</td>${DAYS.map(([k],i)=>`<td class="${has(r,k)?"y":""}${best(i)}">${has(r,k)?"✓":""}</td>`).join("")}</tr>`).join("")
+  }</tbody><tfoot><tr><td>Total</td>${tot.map((t,i)=>`<td class="${best(i)}">${t}</td>`).join("")}</tr></tfoot></table>`;
+}
+const setRows=r=>{rows=(Array.isArray(r)?r:[]).slice().sort((a,b)=>String(a.first).localeCompare(String(b.first)));render()};
+
+$("f").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const first=$("fn").value.trim(),last=$("ln").value.trim(),email=$("em").value.trim();
+  const days=[...daysEl.querySelectorAll("input:checked")].map(c=>c.value);
+  if(!first||!last)return say("Please add your first and last name.",true);
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return say("Please enter a valid email.",true);
+  if(!live)return say("This poll isn't open yet.",true);
+  save.disabled=true;say("Saving…");
+  try{
+    const r=await fetch(ENDPOINT,{method:"POST",body:JSON.stringify({first,last,email,days,website:$("hp").value})});
+    const j=await r.json();
+    if(!j.ok)throw new Error(j.error||"x");
+    try{localStorage.setItem(KEY,JSON.stringify({first,last,email,days}))}catch(_){}
+    if(j.rows)setRows(j.rows);
+    say(days.length?"Saved — thanks! Use the same email to change your answer later.":"Saved. You marked no evenings; tick any that work.");
+    save.textContent="Update my answer";
+  }catch(err){say("Couldn't save. Please check your connection and try again.",true)}
+  finally{save.disabled=false}
+});
+
+if(!live){save.disabled=true;save.textContent="Opening soon";$("tbl").innerHTML='<p class="empty">Responses will show here once the poll opens.</p>'}
+else{
+  save.disabled=false;
+  const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),12000);
+  fetch(ENDPOINT,{signal:ctl.signal}).then(r=>r.json()).then(j=>setRows(j.rows)).catch(()=>{$("tbl").innerHTML='<p class="empty">Responses can\'t be loaded right now. You can still save your answer.</p>'}).finally(()=>clearTimeout(t));
+}
+}
+</script>
+</body></html>
